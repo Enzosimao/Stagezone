@@ -1,0 +1,191 @@
+html {
+    font-size: clamp(14px, 1vw + 0.5rem, 16px);
+}
+
+/* --- Layout Principal --- */
+.container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #000;
+    color: #fff;
+}
+
+.content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 1rem;
+}
+
+/* --- Card de Cadastro --- */
+.cadastro {
+    width: 100%;
+    max-width: 600px;
+    /* Largura máxima ajustada para coluna única */
+    padding: 2.5rem;
+    border-radius: 0.75rem;
+    border: 3px solid #2c2c2c;
+    background: #101010;
+    text-align: center;
+}
+
+.cadastro h2 {
+    font-size: 2.2rem;
+    margin-top: 0;
+    margin-bottom: 2rem;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* --- Formulário com Layout de Coluna Única --- */
+.cadastro form {
+    display: flex;
+    flex-direction: column;
+    /* Define o layout de coluna única */
+    gap: 0.5rem;
+    /* Espaçamento entre os campos */
+}
+
+.form-group {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+.cadastro label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.cadastro .icon {
+    margin-right: 0.3rem;
+    font-size: 1.1rem;
+    color: #bc0101;
+    width: 20px;
+    height: 18px;
+}
+
+.cadastro .form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.75rem;
+    border: 2px solid transparent;
+    background: linear-gradient(90deg, #1a1a1a) padding-box,
+        linear-gradient(to right, #520000, #3f002d) border-box;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    color: #ffffff;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cadastro .form-group input:focus {
+    outline: none;
+    box-shadow: 0 0 5px #6c0000;
+}
+
+/* --- Botão de Cadastro --- */
+.cadastro button {
+    width: 100%;
+    padding: 0.875rem 1.25rem;
+    border: 3px solid transparent;
+    background: linear-gradient(90deg, #1a1a1a) padding-box,
+        linear-gradient(to right, #520000, #3f002d) border-box;
+    color: white;
+    border-radius: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 0.5rem;
+}
+
+.cadastro button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 5px #520000;
+}
+
+/* --- Link de Login --- */
+.cadastro p {
+    margin-top: 1.5rem;
+    color: #ffffff;
+}
+
+.cadastro p a {
+    color: #a30a4c;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.cadastro p a:hover {
+    color: #ff006f;
+    text-decoration: underline;
+}
+
+/* --- Mensagens de Sucesso e Erro --- */
+.mensagem-sucesso,
+.mensagem-erro {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.mensagem-sucesso {
+    background-color: rgba(16, 185, 129, 0.2);
+    color: #10B981;
+    border: 1px solid #10B981;
+}
+
+.mensagem-erro {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #EF4444;
+    border: 1px solid #EF4444;
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+    .cadastro {
+        padding: 2rem;
+    }
+
+    .cadastro h2 {
+        font-size: 2rem;
+    }
+
+    .cadastro button {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .cadastro {
+        padding: 1.5rem;
+    }
+
+    .cadastro h2 {
+        font-size: 1.8rem;
+    }
+
+    .cadastro .form-group input,
+    .cadastro button {
+        padding: 0.6rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .cadastro {
+        padding: 1rem;
+    }
+
+    .cadastro h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+}

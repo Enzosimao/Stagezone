@@ -1,0 +1,186 @@
+/*
+ * Arquivo: src/pages/Login.css
+ * Descrição: Estilos para a página de Login com classes exclusivas.
+ */
+
+/* --- Motor de Escala Fluida --- */
+html {
+  font-size: clamp(14px, 1vw + 0.5rem, 16px);
+}
+
+/* --- Layout Principal --- */
+.login-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #000;
+  color: #fff;
+}
+
+.login-content-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+/* --- Card de Login --- */
+.login-card {
+  width: 100%;
+  max-width: 500px;
+  /* Largura máxima ajustada para coluna única */
+  padding: 2rem;
+  border-radius: 0.75rem;
+  border: 3px solid #2c2c2c;
+  background: #101010;
+  text-align: center;
+}
+
+.login-card h2 {
+  font-size: 2.2rem;
+  margin-top: 0;
+  margin-bottom: 2rem;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* --- Formulário com Layout de Coluna Única --- */
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+
+.login-form-group {
+  gap: 0.5rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-card label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.login-icon {
+  margin-right: 0.3rem;
+  font-size: 1.1rem;
+  color: #bc0101;
+  width: 20px;
+  height: 18px;
+}
+
+.login-form-group input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem;
+  border: 2px solid transparent;
+  background: linear-gradient(90deg,#1a1a1a) padding-box,
+    linear-gradient(to right, #520000, #3f002d) border-box;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #ffffff;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-form-group input:focus {
+  outline: none;
+  box-shadow: 0 0 5px #6c0000;
+}
+
+/* --- Botão de Login --- */
+.login-card button {
+  width: 100%;
+  padding: 0.875rem 1.25rem;
+  border: 3px solid transparent;
+  background: linear-gradient(90deg, #1a1a1a) padding-box,
+    linear-gradient(to right, #520000, #3f002d) border-box;
+  color: white;
+  border-radius: 0.5rem;
+  margin-top: 9rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 5px #520000;
+}
+
+/* --- Link de Cadastro --- */
+.login-card p {
+  margin-top: 1.5rem;
+  color: #ffffff;
+}
+
+.login-card p a {
+  color: #a30a4c;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.login-card p a:hover {
+  color: #ff006f;
+  text-decoration: underline;
+}
+
+/* --- Mensagem de Erro --- */
+.login-error-message {
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-weight: 500;
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #EF4444;
+  border: 1px solid #EF4444;
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+  .login-card {
+    padding: 2rem;
+  }
+
+  .login-card h2 {
+    font-size: 2rem;
+  }
+
+  .login-card button {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 1.5rem;
+  }
+
+  .login-card h2 {
+    font-size: 1.8rem;
+  }
+
+  .login-form-group input,
+  .login-card button {
+    padding: 0.6rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .login-card {
+    padding: 1rem;
+  }
+
+  .login-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+}

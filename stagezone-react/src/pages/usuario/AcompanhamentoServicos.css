@@ -1,0 +1,232 @@
+/*
+ * Arquivo: src/pages/AcompanhamentoServicos.css
+ * Descrição: Estilos para a página de acompanhamento de serviços.
+ */
+
+.acompanhamento-page-container {
+    display: flex;
+    background-color: #000;
+    color: #fff;
+    font-family: 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.acompanhamento-main-content {
+    margin-left: var(--sidebar-width-open);
+    width: calc(100% - 15%);
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.acompanhamento-content-wrapper {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0.5rem;
+    padding-left: 0.5rem;
+    align-items: center;
+}
+
+.timeline-card {
+    width: 100%;
+    border-radius: 12px;
+    padding: 1rem 2rem;
+    border: 3px solid transparent;
+    background: linear-gradient(to left,  #050505, rgb(32, 6, 10)) padding-box,
+        linear-gradient(to right, #520000, #3f002d) border-box;
+    box-shadow: 0 0 10px rgba(255, 0, 81, 0);
+    box-sizing: border-box;
+}
+
+.timeline-header {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid;
+    border-image-source: linear-gradient(90deg,#520000, #3f002d);
+    border-image-slice: 1;
+}
+
+.timeline-car-img {
+    width: 150px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid transparent;
+    background: linear-gradient(to right, #520000, #3f002d) border-box;
+}
+
+.timeline-header-info h2 {
+    margin: 0 0 0.5rem 0;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.timeline-header-info h3 {
+    margin: 0 0 0.8rem 0;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: #ccc;
+}
+
+.status-geral {
+    background-color: #81025d;
+    color: #fff;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.timeline-container {
+    position: relative;
+    padding-left: 40px;
+    /* Espaço para a linha do tempo e ícones */
+}
+
+/* A linha vertical da timeline */
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    left: 0px;
+    top: -10px;
+    bottom: 20px;
+    width: 4px;
+    background: linear-gradient(to bottom, #520000, #3f002d, #555);
+    border-radius: 2px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+    padding-left: 45px;
+    /* Espaço entre o ícone e o conteúdo */
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-icon-wrapper {
+    position: absolute;
+    left: -23px;
+    /* Centraliza o ícone na linha do tempo */
+    top: 0;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.timeline-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+.timeline-content {
+    padding-bottom: 1rem;
+    border-bottom: 3px solid;
+    border-image-source: linear-gradient(90deg, #520000, #3f002d);
+    border-image-slice: 1;
+}
+
+.timeline-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0 0 0rem 0;
+}
+
+.timeline-description {
+    margin: 0 0 0.8rem 0;
+    color: #bbb;
+    line-height: 1.6;
+}
+
+.timeline-date {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #888;
+}
+
+/* Estilos baseados no status */
+.timeline-item.concluído .timeline-icon-wrapper {
+    border: 2.5px solid transparent;
+    background: #bc0101;
+    box-shadow: 0 0 13px rgb(255, 0, 0);
+}
+
+.timeline-item.concluído .timeline-title {
+    color: #bc0101;
+}
+
+.timeline-item.em-andamento .timeline-icon-wrapper {
+    background-color: #a20074;
+    border: 2.5px solid transparent;
+    background: #a20074;
+    box-shadow: 0 0 13px rgb(143, 2, 115);
+}
+
+.timeline-item.em-andamento .timeline-title {
+    color: #a20074;
+}
+
+.timeline-item.em-andamento .timeline-icon {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.timeline-item.pendente .timeline-icon-wrapper {
+    border: 2px solid transparent;
+    background: #555;
+    box-shadow: 0 0 13px rgb(36, 36, 36);
+
+}
+
+.timeline-item.pendente .timeline-title {
+    color: #888;
+}
+
+.timeline-item.pendente .timeline-content {
+    opacity: 0.7;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .acompanhamento-main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .timeline-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .timeline-card {
+        padding: 1.5rem;
+    }
+}

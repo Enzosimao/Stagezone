@@ -1,0 +1,338 @@
+/*
+ * Arquivo: src/pages/Dashboard.css
+ * Descrição: Estilos completos para a página de dashboard, sem variáveis CSS.
+ */
+
+/* --- Layout Principal --- */
+.dashboard-page-container {
+    display: flex;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.dashboard-main-content {
+    margin-left: var(--sidebar-width-open);
+    width: calc(100% - 15%);
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.dashboard-wrapper-content {
+    flex-direction: column;
+    gap: 0.5rem;
+    flex-grow: 1;
+    padding-bottom: 0.5rem;
+    padding-left: 0.5rem;
+    display: flex;
+    }
+
+/* --- Estilo Base dos Cards --- */
+.card {
+    border-radius: 16px;
+    border: 2px solid transparent;
+    background: linear-gradient(to left, #050505, rgb(32, 6, 10)) padding-box,
+        linear-gradient(to right, #520000, #3f002d) border-box;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    box-sizing: border-box;
+}
+
+/* --- Cabeçalho --- */
+.dashboard-header {
+    padding: 0.7rem 2rem;
+}
+
+.dashboard-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem 0;
+}
+
+.dashboard-header p {
+    font-size: 1rem;
+    color: #a0a0a0;
+    margin: 0;
+}
+
+/* --- Grid Principal --- */
+.dashboard-grid {
+    width: 100%;
+        height: calc(100vh - 12.5rem);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* --- Cards de Estatísticas --- */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 0.5rem;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+/* Cores dos ícones */
+.stat-card--faturamento .stat-icon {
+    background-color: #bc0101;
+}
+
+.stat-card--servicos .stat-icon {
+    background-color: #9c297b;
+}
+
+.stat-card--veiculos .stat-icon {
+    background-color: #ff0066;
+}
+
+.stat-card--clientes .stat-icon {
+    background-color: #770404;
+}
+
+.stat-info p {
+    margin: 0 0 0.2rem 0;
+    color: #a0a0a0;
+    font-size: 0.85rem;
+}
+
+.stat-info h3 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+/* --- Container do Gráfico e Atividades --- */
+.main-widgets-container {
+    height: 100%;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 0.5rem;
+    align-items: stretch;
+}
+
+.chart-card,
+.activity-card {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.activity-card {
+    align-self: start;
+}
+
+.chart-card h3,
+.activity-card h3 {
+    margin: 0 0 1.5rem 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chart-container {
+    width: 100%;
+    flex-grow: 1;
+    height: 100% !important; /* força o gráfico ocupar todo espaço */
+    min-height: 300px;
+    font-size: 0.75rem;
+}
+
+/* --- Customizações do Gráfico (Recharts) --- */
+.recharts-bar .recharts-rectangle {
+    fill: #bc0101;
+    transition: fill 0.3s ease;
+}
+
+.recharts-bar:hover .recharts-rectangle {
+    fill: #ff0066;
+}
+
+.chart-tooltip-wrapper {
+    background-color: #111 !important;
+    border: 1px solid #444 !important;
+    border-radius: 8px !important;
+    color: #fff;
+    padding: 0.5rem 1rem !important;
+}
+
+.recharts-cartesian-grid line {
+    stroke: rgba(255, 255, 255, 0.05);
+}
+
+.recharts-text,
+.recharts-cartesian-axis-line {
+    fill: #a0a0a0;
+    stroke: #a0a0a0;
+}
+
+.recharts-cartesian-axis-tick-line {
+    stroke: none;
+}
+
+/* --- Lista de Atividades Recentes --- */
+.activity-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9c297b;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 1rem;
+}
+
+.activity-details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.activity-details p {
+    margin: 0 0 0.3rem 0;
+    font-size: clamp(0.9rem, 1.2vw, 1.1rem); /* cresce proporcional */
+    line-height: 1.4;
+}
+
+.activity-details span {
+    font-size: clamp(0.75rem, 1vw, 0.95rem);
+    color: #a0a0a0;
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 1200px) {
+    .main-widgets-container {
+        grid-template-columns: 1fr;
+    }
+
+    /* Garante que o card de atividades não se alinhe ao topo quando estiver em coluna única */
+    .activity-card {
+        align-self: stretch;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-main-content {
+        margin-left: 88px;
+        width: calc(100% - 88px);
+        padding: 1.5rem;
+    }
+
+    .stats-container {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .card {
+        padding: 1.5rem;
+    }
+
+    .dashboard-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .stat-info h3 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .sidebar {
+        width: var(--sidebar-width-collapsed);
+    }
+    .sidebar .sidebar-header,
+    .sidebar .sidebar-label,
+    .sidebar .profile-details,
+    .sidebar .logout-link {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        width: 0;
+    }
+
+    .sidebar-nav {
+        align-items: center;
+    }
+
+    .sidebar-nav a {
+        justify-content: center;
+        padding: 1rem;
+        gap: 0;
+    }
+
+    .sidebar-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .sidebar-nav a::after {
+        display: none;
+    }
+
+    .sidebar-footer {
+        justify-content: center;
+    }
+
+    .sidebar-profile {
+        border: none;
+        background: none;
+        box-shadow: none;
+        height: auto;
+    }
+
+
+    .dashboard-main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 90px 1rem 1rem 1rem;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+}

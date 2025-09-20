@@ -1,0 +1,262 @@
+html {
+  font-size: clamp(14px, 0.1rem + 0.5vw, 18px);
+}
+
+/* ==========================================================================
+    2. VARIÁVEIS (Valores do seu design original)
+    ========================================================================== */
+:root {
+  --sidebar-width-open: 15%;
+  --sidebar-width-collapsed: 555px;
+  --transition-speed: 0.3s;
+}
+
+
+/* ==========================================================================
+    3. ESTILOS GERAIS DA SIDEBAR (Seu código original, otimizado)
+    ========================================================================== */
+.sidebar {
+  width: var(--sidebar-width-open);
+  height: 100vh;
+  position: fixed;
+  box-sizing: border-box;
+  z-index: 999;
+  padding: 2px;
+  background: linear-gradient(to left, #4a0000, #3f002d);
+  border-radius: 8px;
+  transition: width var(--transition-speed) ease-in-out;
+}
+
+.sidebar-content {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to left, rgb(32, 6, 10), #050505);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  padding-top: 1rem;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.sidebar-logo {
+  width: 80%;
+  max-width: 90%;
+}
+
+.sidebar-nav {
+  flex-grow: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-top: 1rem;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.sidebar-nav li {
+  width: 100%;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+  text-decoration: none;
+  color: #e0e0e0;
+  font-weight: 500;
+  font-size: 0.90rem;
+  border-radius: 9px;
+  white-space: nowrap;
+  position: relative;
+  transition: color var(--transition-speed) ease, background var(--transition-speed) ease;
+}
+
+.sidebar-nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -1.5px;
+  left: 1rem;
+  height: 2px;
+  /* Altura fixa para a linha é mais consistente que % */
+  width: 0;
+  background: linear-gradient(135deg, #ff2929, #8300a0);
+  transition: width var(--transition-speed) ease;
+}
+
+.sidebar-nav a:hover::after,
+.sidebar-nav a.active::after {
+  width: calc(100% - 2rem);
+}
+
+.sidebar-icon {
+  width: 1.8rem;
+  /* Usar 'rem' mantém a proporção com a fonte */
+  height: 1.8rem;
+  flex-shrink: 0;
+}
+
+.sidebar-label {
+  white-space: nowrap;
+  opacity: 1;
+  transition: opacity var(--transition-speed) ease, width var(--transition-speed) ease;
+}
+
+.sidebar-footer {
+  padding: 0.4rem 0.3rem;
+  flex-shrink: 0;
+}
+
+.sidebar-profile {
+  height: 3rem;
+  /* Mantendo a altura fixa que você definiu */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 0.3rem;
+  padding-right: 0.3rem;
+  border: 1px solid #72727229;
+  background-color: rgba(31, 31, 31, 0.403);
+  box-shadow: 0 0 4px 0 #7a7a7a6e;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.profile-icon-wrapper {
+  flex-shrink: 0;
+  margin-right: 5px;
+}
+
+.sidebar-profile .sidebar-icon.profile-icon {
+  padding: 0.6rem;
+  margin-top: 0.3rem;
+  background: #e0e0e0;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+}
+
+.profile-details {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* Correção para evitar que o flex item expanda o contêiner */
+  overflow: hidden;
+}
+
+.profile-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-email {
+  font-size: 0.75rem;
+  /* Mantendo o tamanho relativo que você definiu */
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logout-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logout-link .sidebar-icon {
+  padding-top: 1.2rem;
+  padding-right: 0.1;
+  width: 17px;
+  height: 17px;
+  transition: transform var(--transition-speed) ease-in-out;
+}
+
+.logout-link:hover .sidebar-icon {
+  transform: scale(1.10);
+}
+
+
+/* ==========================================================================
+    4. MODO RECOLHIDO (Breakpoint para telas menores)
+    ========================================================================== */
+@media (max-width: 48rem) {
+
+  /* 768px */
+  .sidebar {
+    width: var(--sidebar-width-collapsed);
+  }
+
+  .sidebar .sidebar-header,
+  .sidebar .sidebar-label {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    width: 0;
+  }
+
+  .sidebar-nav {
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sidebar-nav ul {
+    align-items: center;
+  }
+
+  .sidebar-nav a {
+    justify-content: center;
+    padding: 5rem;
+    /* Padding igual em todos os lados para um alvo de toque melhor */
+    gap: 0;
+  }
+
+  .sidebar-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .sidebar-nav a::after {
+    display: none;
+  }
+
+  .sidebar-footer {
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .sidebar-profile {
+    border: none;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    height: auto;
+  }
+
+  .sidebar .profile-details,
+  .sidebar .logout-link {
+    display: none;
+  }
+}

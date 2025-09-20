@@ -1,0 +1,9 @@
+<svg width="41" height="30" viewBox="0 0 41 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M40.2885 4.37003V28.1759L30.5903 16.5656L28.7474 17.9782L38.54 29.7037H1.92037L11.713 17.9782L9.87009 16.5656L0.171875 28.1759V4.37001L20.229 21.0294L40.2885 4.37003ZM40.2871 0.322144V1.37535L20.23 18.0347L0.172815 1.37537V0.322144H40.2871Z" fill="url(#paint0_linear_118_195)"/>
+<defs>
+<linearGradient id="paint0_linear_118_195" x1="20.2302" y1="0.322144" x2="20.2302" y2="23.5956" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF0000"/>
+<stop offset="1" stop-color="#B00179"/>
+</linearGradient>
+</defs>
+</svg>

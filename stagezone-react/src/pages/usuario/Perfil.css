@@ -1,0 +1,344 @@
+/*
+ * Arquivo: src/pages/Perfil.css
+ * Descrição: Estilos finais e corrigidos para a página de perfil.
+ */
+
+/* --- Layout Principal --- */
+.perfil-page-container {
+  background-color: #000;
+  color: #fff;
+  font-family: 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.perfil-main-content {
+  margin-left: var(--sidebar-width-open);
+  width: calc(100% - var(--sidebar-width-open));
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.content-grid {
+  flex-grow: 1;
+  display: flex;
+      /* Por padrão, a direção é 'row' (lado a lado) */
+  padding-left: 0.5rem;
+  padding-bottom: 0.5rem;
+  gap: 0.5rem;
+}
+
+/* --- Estilo Geral dos Cards (Unificado) --- */
+.card-perfil-card {
+  height: auto;
+  flex: 1;
+  /* Faz com que os cards dividam o espaço igualmente */
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  border: 3px solid transparent;
+  background: linear-gradient(to left, #050505, rgb(32, 6, 10)) padding-box,
+    linear-gradient(to right, #520000, rgb(29, 0, 0)) border-box;
+  padding: 0.5rem 2rem 3rem;
+  box-sizing: border-box;
+}
+
+.card-veiculos-card {
+  width: 50%;
+  height: 100%;
+  /* ALTURA REMOVIDA: Agora a altura é automática */
+  border-radius: 08px;
+  padding: 2rem 5rem;
+  border: 3px solid transparent;
+  background: linear-gradient(to left,rgb(32, 6, 10), #050505 ) padding-box,
+    linear-gradient(to right,rgb(29, 0, 0), #3f002d ) border-box;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  text-align: left;
+  margin: 0 0 0.5rem 0;
+}
+
+.card-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.perfil-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.perfil-icon-bg {
+  background-color: #fff;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.perfil-user-icon {
+  width: 32px;
+  height: 32px;
+  fill: #ff2d55;
+}
+
+.perfil-header h3 {
+  color: white;
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.dados-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.dado-item-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  border-bottom: 3px solid;
+  border-image-source: linear-gradient(to right, #520000, #3f002d);
+  border-image-slice: 1;
+  padding-bottom: 0.5rem;
+}
+
+.dado-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.dado-valor-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dado-icon {
+  width: 25px;
+  height: 25px;
+}
+
+.dado-valor-container p {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.botao-wrapper {
+  margin-top: auto;
+  /* Empurra o botão para a base do card */
+  text-align: center;
+}
+
+.btn-editar-perfil {
+  padding: 1rem;
+  border: 3px solid transparent;
+    background: linear-gradient(90deg, #350209) padding-box,
+        linear-gradient(to right, #680832);
+  box-shadow: 0 0 5px 0px rgba(255, 0, 102, 0.5);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #fff;
+}
+
+/* --- Card de Veículos (Direita) --- */
+.veiculos-card {
+  background: linear-gradient(to left, rgb(32, 6, 10), #050505) padding-box,
+    linear-gradient(to right, #520000, #3f002d) border-box;
+}
+
+.veiculos-card .card-title {
+  text-align: left;
+  margin: 0 0 0.5rem 0;
+}
+
+.veiculo-detalhes {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.veiculo-texto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.veiculo-nome {
+  font-size: 1.6rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid;
+  border-image-source: linear-gradient(90deg, #d90429, #81025d);
+  border-image-slice: 1;
+}
+
+.servicos-info strong {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.servicos-info ul {
+  list-style-type: none;
+  padding-left: 0;
+  margin-top: 1rem;
+  color: #ccc;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.servicos-info li {
+  margin-bottom: 0.5rem;
+}
+
+.veiculo-imagem {
+  width: 35%;
+  flex-shrink: 0;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 4px solid transparent;
+  background: linear-gradient(90deg, #680815) padding-box,
+    linear-gradient(to right, #e10101, #ca0592) border-box;
+}
+
+
+/* --- Formulário de Edição --- */
+.form-edicao .dados-grid {
+  display: grid;
+  gap: 3rem 2rem;
+  margin-bottom: 3rem;
+}
+
+.form-group-perfil label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+}
+
+.input-wrapper-perfil {
+  display: flex;
+  height: 35px;
+  align-items: center;
+  padding-left: 8px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background: linear-gradient(90deg, #171717) padding-box,
+    linear-gradient(to right, #520000, #3f002d) border-box;
+}
+
+.input-icon-perfil {
+  width: 24px;
+  height: 24px;
+  padding-right: 5px;
+}
+
+.form-group-perfil input {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.1rem;
+  width: 100%;
+}
+
+.botoes-edicao {
+  margin-top: auto;
+  padding-top: 1rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.botoes-edicao button {
+  flex-grow: 1;
+  padding: 12px;
+  border: 3px solid transparent;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #fff;
+}
+
+.btn-salvar {
+      background: linear-gradient(90deg, #350209) padding-box,
+        linear-gradient(to right, #680832);
+  box-shadow: 0 0 5px 0px rgba(255, 0, 102, 0.5);
+}
+
+.btn-cancelar {
+  background: linear-gradient(90deg, #171717) padding-box,
+        linear-gradient(to right, #333333);
+
+}
+
+.btn-cancelar:hover {
+  background-color: #333;
+  border-color: #777;
+}
+
+/* --- Responsividade --- */
+/* Telas pequenas (celulares) */
+@media (max-width: 768px) {
+  .perfil-main-content {
+    margin-left: 0;
+    width: 100%;
+    height: auto;
+    /* Altura automática para conteúdo rolável */
+  }
+
+  .content-grid {
+    flex-direction: column;
+    /* Empilha os cards */
+    padding: 1rem;
+  }
+
+  .card {
+    flex: none;
+    /* Reseta o comportamento flex */
+    width: 100%;
+    /* Ocupa a largura total */
+    padding: 1.5rem;
+  }
+
+  .perfil-card {
+    min-height: auto;
+  }
+
+  .dados-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .veiculo-detalhes {
+    flex-direction: column;
+  }
+
+  .veiculo-imagem {
+    width: 100%;
+  }
+}

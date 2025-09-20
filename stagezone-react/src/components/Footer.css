@@ -1,0 +1,71 @@
+footer {
+  color: #ffffff;
+  padding: 10px;
+  text-align: center;
+  border-top: 2px solid transparent;
+  background: linear-gradient(to right, #0B0B0B)padding-box,
+    linear-gradient(to right, #ff0000, #ff00b7) border-box;
+  width: 100%;
+}
+
+.rodape-conteudo {
+  /* Padding reduzido para caber na altura */
+  /* Raio ajustado para o novo container */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Container dos ícones */
+.social-icons {
+  display: flex;
+  gap: 0.3rem;
+  margin-bottom: 0.2rem;
+  /* Margem ajustada */
+}
+
+.social-icons a {
+  color: transparent;
+  /* Cor que será herdada pelo SVG */
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-icons a:hover {
+  transform: translateY(-3px);
+}
+
+/* --- NOVO: Estilo para os seus ícones SVG --- */
+.social-icon-footer {
+  width: 16px;
+  height: 16px;
+  /* 'currentColor' faz o SVG herdar a cor do seu link pai (<a>).
+     Isso faz a cor mudar no hover automaticamente. */
+}
+
+/* Texto de Copyright */
+.copyright-text {
+  margin: 0;
+  font-size: 0.80rem;
+  color: #ffffff;
+  text-align: center;
+}
+
+@media (max-width: 30rem) {
+
+  /* 480px */
+  .footer-content {
+    /* Aumenta o padding vertical em telas pequenas para mais respiro */
+    padding: 1.5rem 1rem;
+  }
+
+  .social-icons {
+    gap: 1rem;
+    /* Aumenta o espaço para facilitar o toque */
+  }
+
+  .copyright-text {
+    font-size: 0.8rem;
+    /* Reduz um pouco mais a fonte para caber melhor */
+  }
+}

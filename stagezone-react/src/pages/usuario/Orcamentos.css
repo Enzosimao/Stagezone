@@ -1,0 +1,354 @@
+/*
+ * Arquivo: src/pages/Orcamentos.css
+ * Descrição: Estilos finais, padronizados e com responsividade completa.
+ */
+
+/* --- Layout Principal --- */
+.orcamento-page-container {
+    display: flex;
+    background-color: #000;
+    color: hsl(0, 0%, 100%);
+    font-family: 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.orcamento-main-content {
+    margin-left: var(--sidebar-width-open);
+    width: calc(100% - 15%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.content-wrapper-orcamento {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0.5rem;
+    padding-left: 0.5rem;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* --- Estilo Geral dos Cards --- */
+.card-orcamento {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    border: 3px solid transparent;
+    background: linear-gradient(to left, #050505, rgb(32, 6, 10)) padding-box,
+        linear-gradient(to right, #520000, #81025d) border-box;
+    padding: 2rem 2rem;
+    box-sizing: border-box;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 0 1.5rem 0;
+    color: #fff;
+}
+
+/* --- Seletor de Veículo --- */
+.vehicle-selector {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    border: 3px solid transparent;
+    background: linear-gradient(90deg, #0d0c0d, #0d0c0d) padding-box,
+        linear-gradient(to right, #520000, #81025d) border-box;
+    position: relative;
+    cursor: pointer;
+}
+
+.vehicle-selector::after {
+    content: '▼';
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+}
+
+.vehicle-selector img {
+    width: 100px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.vehicle-selector span {
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+/* --- Grid de Serviços --- */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem 2rem;
+}
+
+.services-grid label {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.services-grid input[type="checkbox"] {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    background-color: transparent;
+    border: 2px solid #555;
+    border-radius: 4px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease-in-out;
+}
+
+.services-grid input[type="checkbox"]:checked {
+    background-color: #bc0101;
+    border-color: #ff2d55;  
+}
+
+.services-grid input[type="checkbox"]:checked::after {
+    content: '✔';
+    color: #fff;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 16px;
+}
+
+/* --- Seções de Orçamento --- */
+.orcamento-details-grid {
+    display: flex;
+    gap: 3rem;
+}
+
+.orcamento-items {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.orcamento-item {
+    padding-bottom: 1rem;
+    border-bottom: 2px solid;
+    border-image-source: linear-gradient(90deg, #520000, #81025d);
+    border-image-slice: 1;
+}
+
+.orcamento-item h4 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0 0 0.4rem 0;
+}
+
+.orcamento-item p {
+    margin: 0 0 0.4rem 0;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.orcamento-item .item-detail {
+    font-size: 0.9rem;
+    color: #aaa;
+    font-style: italic;
+}
+
+.resumo-orcamento {
+    flex: 2;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 3px solid transparent;
+    background: #0d0c0d;
+    border: 2.5px solid #1e1c1eb7;
+    box-shadow: 0 0 10px 0 #1e1c1eb7;
+}
+
+.resumo-orcamento h4 {
+    margin: 0 0 1rem 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #ccc;
+}
+
+.resumo-orcamento table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.resumo-orcamento td {
+    padding: 0.9rem 0;
+    font-size: 0.95rem;
+    border-bottom: 1px solid #444;
+}
+
+.resumo-orcamento tr:last-of-type td {
+    border-bottom: none;
+}
+
+.resumo-orcamento tr.total {
+    border-top: 2px solid #ff2d55;
+}
+
+.resumo-orcamento tr.total td {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #ff2d55;
+    padding-top: 1rem;
+}
+
+.resumo-orcamento td:last-child {
+    text-align: right;
+    font-weight: 500;
+}
+
+.btn-download-orcamento {
+    width: 100%;
+    margin-top: 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    padding: 1rem;
+    border: 3px solid transparent;
+    background: linear-gradient(90deg, #350209) padding-box,
+        linear-gradient(to right, #680832);
+    border-radius: 8px;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.btn-download-orcamento:hover {
+    box-shadow: 0 0 5px rgba(255, 45, 85, 0.5);
+    transform: translateY(-2px);
+}
+
+/* --- Observações --- */
+.observacoes-textarea {
+    min-height: 120px;
+    border: 3px solid transparent;
+    background: linear-gradient(90deg, #0d0c0d, #0d0c0d) padding-box,
+        linear-gradient(to right, #520000, #81025d) border-box;
+    border-radius: 8px;
+    padding: 1rem;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+}
+
+.observacoes-textarea:focus {
+    outline: none;
+    box-shadow: 0 0 4px rgba(255, 45, 85, 0.4);
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 1200px) {
+    .orcamento-main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 992px) {
+    .orcamento-details-grid {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 768px) {
+    .orcamento-main-content {
+        padding: 90px 1.5rem 1.5rem 1.5rem;
+    }
+
+    .content-wrapper-orcamento {
+        padding: 0;
+        gap: 1.5rem;
+    }
+
+    .card-orcamento {
+        padding: 1.5rem 2rem;
+    }
+
+    .section-title {
+        font-size: 1.3rem;
+    }
+
+    .orcamento-details-grid {
+        gap: 2rem;
+    }
+
+    .vehicle-selector {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .vehicle-selector img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resumo-orcamento table,
+    .resumo-orcamento tbody,
+    .resumo-orcamento tr,
+    .resumo-orcamento td {
+        display: block;
+        width: 100%;
+        text-align: left !important;
+    }
+
+    .resumo-orcamento tr {
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #444;
+    }
+
+    .resumo-orcamento tr:last-of-type {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .resumo-orcamento td {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.25rem 0;
+        border-bottom: none;
+    }
+
+    .resumo-orcamento td:first-child::after {
+        content: ':';
+    }
+
+    .resumo-orcamento tr.total {
+        border-top: 2px solid #ff2d55;
+        padding-top: 1rem;
+        margin-top: 1rem;
+    }
+
+    .resumo-orcamento tr.total td {
+        padding: 0;
+        font-size: 1.1rem;
+        color: #ff2d55;
+    }
+}
